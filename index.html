@@ -36,7 +36,6 @@
 
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
     header {
       position: sticky;
       top: 0;
@@ -64,12 +63,7 @@
     }
 
     .nav-links { display: flex; gap: 22px; align-items: center; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      transition: color 0.2s;
-    }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--gold); }
 
     .btn {
@@ -92,26 +86,13 @@
       color: #08080a;
       box-shadow: 0 10px 26px rgba(230, 194, 122, 0.24);
     }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(230, 194, 122, 0.34);
-    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(230, 194, 122, 0.34); }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--text);
-      border-color: var(--gold-border);
-    }
+    .btn-outline { background: rgba(255, 255, 255, 0.02); color: var(--text); border-color: var(--gold-border); }
     .btn-outline:hover { background: var(--gold-soft); }
 
-    /* Hero */
     .hero { padding: 68px 0 56px; perspective: 1200px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 
     .badge {
       display: inline-flex;
@@ -127,45 +108,16 @@
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
-      line-height: 1.08;
-      margin-bottom: 10px;
-    }
-
-    .hindi-sub {
-      font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: 1.25rem;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 58ch;
-      margin-bottom: 26px;
-    }
-
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.08; margin-bottom: 10px; }
+    .hindi-sub { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.25rem; color: var(--gold); margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.03rem; max-width: 58ch; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 520px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 520px; }
+    .stat { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 14px; }
     .stat strong { display: block; color: var(--gold); font-size: 1.12rem; }
     .stat span { color: var(--muted); font-size: 0.82rem; }
 
-    /* 3D Hero Stage Spotlight */
     .stage-card {
       position: relative;
       background: linear-gradient(160deg, #191922, #0d0d11);
@@ -197,118 +149,36 @@
       background: #0a0a0d;
     }
 
-    .stage-caption h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      color: var(--text);
-    }
+    .stage-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text); }
     .stage-caption p { color: var(--gold); font-size: 0.88rem; }
 
-    /* Sections */
     section { padding: 62px 0; }
     .section-head { margin-bottom: 30px; }
-    .section-head span {
-      color: var(--gold);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .section-head h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
-      margin-top: 4px;
-    }
+    .section-head span { color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-top: 4px; }
 
-    /* Services Grid (From Poster) */
-    .grid-5 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 22px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-border);
-    }
-    .card-num {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.82rem;
-      margin-bottom: 8px;
-    }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px; transition: transform 0.22s ease, border-color 0.22s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
+    .card-num { color: var(--gold); font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; }
     .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 0.9rem; }
 
-    /* Gallery & Poster Showcase */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .photo-box {
-      background: var(--surface);
-      border: 1px solid var(--gold-border);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      max-height: 540px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-box.poster img {
-      object-fit: contain;
-      background: #0d0907;
-    }
-
-    .photo-meta {
-      padding: 16px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--surface-2);
-    }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: stretch; }
+    .photo-box { background: var(--surface); border: 1px solid var(--gold-border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .photo-box img { width: 100%; height: 100%; max-height: 540px; object-fit: cover; display: block; }
+    .photo-box.poster img { object-fit: contain; background: #0d0907; }
+    .photo-meta { padding: 16px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); background: var(--surface-2); }
     .photo-meta strong { display: block; color: var(--gold); font-size: 0.96rem; }
     .photo-meta span { color: var(--muted); font-size: 0.85rem; }
 
-    /* Booking Form */
-    .booking-wrap {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      background: var(--surface);
-      border: 1px solid var(--gold-border);
-      border-radius: 22px;
-      padding: 30px;
-    }
-
+    .booking-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; background: var(--surface); border: 1px solid var(--gold-border); border-radius: 22px; padding: 30px; }
     .info-list { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
-    .info-list li {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.93rem;
-    }
+    .info-list li { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.93rem; }
     .info-list strong { color: var(--gold); }
 
     form { display: grid; gap: 14px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
     label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
@@ -320,21 +190,9 @@
       font-family: inherit;
       font-size: 0.94rem;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
 
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 0 40px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     @media (max-width: 860px) {
       .hero-grid, .gallery-grid, .booking-wrap { grid-template-columns: 1fr; }
@@ -373,18 +231,9 @@
             <a href="#gallery" class="btn btn-outline">स्टेज फोटोज़ देखें</a>
           </div>
           <div class="stats">
-            <div class="stat">
-              <strong>Jodhpur</strong>
-              <span>Based & Pan-India</span>
-            </div>
-            <div class="stat">
-              <strong>Hindi & Eng</strong>
-              <span>Dynamic Stage Presence</span>
-            </div>
-            <div class="stat">
-              <strong>Educator</strong>
-              <span>Discipline & Grace</span>
-            </div>
+            <div class="stat"><strong>Jodhpur</strong><span>Based & Pan-India</span></div>
+            <div class="stat"><strong>Hindi & Eng</strong><span>Dynamic Stage Presence</span></div>
+            <div class="stat"><strong>Educator</strong><span>Discipline & Grace</span></div>
           </div>
         </div>
 
@@ -535,7 +384,6 @@
   </footer>
 
   <script>
-    // Subtle 3D tilt on desktop
     const card = document.getElementById('tiltCard');
     if (card) {
       card.addEventListener('mousemove', (e) => {
@@ -549,7 +397,6 @@
       });
     }
 
-    // Direct WhatsApp Booking
     document.getElementById('bookingForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('clientName').value.trim();
