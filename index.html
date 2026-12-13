@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor Pratap | प्रताप सिंह राजपurohit — मंच संचालक, जोधपुर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-2: #18181f;
+      --gold: #e6c27a;
+      --gold-deep: #c49743;
+      --gold-soft: rgba(230, 194, 122, 0.14);
+      --gold-border: rgba(230, 194, 122, 0.34);
+      --text: #f6f4ef;
+      --muted: #b5b0a6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(230, 194, 122, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(196, 151, 67, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 8, 10, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d79e, #c49743);
+      color: #08080a;
+      box-shadow: 0 10px 26px rgba(230, 194, 122, 0.24);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(230, 194, 122, 0.34);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      border-color: var(--gold-border);
+    }
+    .btn-outline:hover { background: var(--gold-soft); }
+
+    /* Hero */
+    .hero { padding: 68px 0 56px; perspective: 1200px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .hindi-sub {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat strong { display: block; color: var(--gold); font-size: 1.12rem; }
+    .stat span { color: var(--muted); font-size: 0.82rem; }
+
+    /* 3D Hero Stage Spotlight */
+    .stage-card {
+      position: relative;
+      background: linear-gradient(160deg, #191922, #0d0d11);
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
+    }
+
+    .stage-ring {
+      width: 270px;
+      height: 270px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--gold), #6d4f1d, var(--gold));
+      box-shadow: 0 0 42px rgba(230, 194, 122, 0.28);
+    }
+
+    .stage-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #0a0a0d;
+    }
+
+    .stage-caption h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+    .stage-caption p { color: var(--gold); font-size: 0.88rem; }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head span {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      margin-top: 4px;
+    }
+
+    /* Services Grid (From Poster) */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+    .card-num {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Gallery & Poster Showcase */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .photo-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-box.poster img {
+      object-fit: contain;
+      background: #0d0907;
+    }
+
+    .photo-meta {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
+    }
+    .photo-meta strong { display: block; color: var(--gold); font-size: 0.96rem; }
+    .photo-meta span { color: var(--muted); font-size: 0.85rem; }
+
+    /* Booking Form */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    .info-list { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
+    .info-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.93rem;
+    }
+    .info-list strong { color: var(--gold); }
+
+    form { display: grid; gap: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b0b0e;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .gallery-grid, .booking-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .row-2 { grid-template-columns: 1fr; }
+      .stage-ring { width: 230px; height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">ANCHOR PRATAP</a>
+      <nav class="nav-links">
+        <a href="#services">विशेष सेवाएं</a>
+        <a href="#gallery">स्टेज झलकियां</a>
+        <a href="#booking">बुकिंग</a>
+      </nav>
+      <a href="#booking" class="btn btn-gold">Book Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">📍 Jodhpur • Pan-India Stage Host & Educator</div>
+          <h1>Pratap Singh Rajpurohit</h1>
+          <p class="hindi-sub">“आपके हर आयोजन को दें दमदार आवाज़ और शानदार मंच संचालन”</p>
+          <p class="lead">
+            ऊर्जा, अनुशासन और यादगार प्रस्तुति के साथ — कॉर्पोरेट इवेंट्स, शाही विवाह समारोह,
+            सामाजिक व धार्मिक आयोजन, सांस्कृतिक कार्यक्रम और सम्मान समारोह के लिए अनुभवी मंच संचालक।
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-gold">WhatsApp पर डेट बुक करें</a>
+            <a href="#gallery" class="btn btn-outline">स्टेज फोटोज़ देखें</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>Jodhpur</strong>
+              <span>Based & Pan-India</span>
+            </div>
+            <div class="stat">
+              <strong>Hindi & Eng</strong>
+              <span>Dynamic Stage Presence</span>
+            </div>
+            <div class="stat">
+              <strong>Educator</strong>
+              <span>Discipline & Grace</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-card" id="tiltCard">
+          <div class="stage-ring">
+            <img src="hero-stage.png" alt="Anchor Pratap Rajpurohit Live On Stage" />
+          </div>
+          <div class="stage-caption">
+            <h3>मंच संचालक प्रताप सिंह राजपurohit</h3>
+            <p>हर मंच पर जोश, हर शब्द में प्रभाव</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span>हमारी विशेष सेवाएं</span>
+          <h2>हर आयोजन के अनुरूप प्रभावशाली मंच संचालन</h2>
+        </div>
+        <div class="grid-5">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3>सामाजिक आयोजन</h3>
+            <p>विवाह समारोह, महिला संगीत, पारिवारिक उत्सव एवं भव्य स्वागत समारोह का आत्मीय संचालन।</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3>धार्मिक आयोजन</h3>
+            <p>भजन संध्या, कथा महोत्सव, मंदिर प्रतिष्ठा एवं आध्यात्मिक सभाओं की गरिमामयी प्रस्तुति।</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3>सांस्कृतिक कार्यक्रम</h3>
+            <p>वार्षिकोत्सव, लोक-कला संध्या, कॉलेज फेस्ट और संगीत-नृत्य कार्यक्रमों में जीवंत ऊर्जा।</p>
+          </article>
+          <article class="card">
+            <div class="card-num">04</div>
+            <h3>प्रतियोगिताएं एवं सम्मान समारोह</h3>
+            <p>प्राइज़ डिस्ट्रीब्यूशन, टैलेंट हंट, मोटिवेशनल सेमिनार और अवार्ड नाइट्स का सटीक संचालन।</p>
+          </article>
+          <article class="card">
+            <div class="card-num">05</div>
+            <h3>स्टेज शो एवं विशेष मंच संचालन</h3>
+            <p>कॉर्पोरेट लॉन्च, सेलिब्रिटी नाइट्स और बड़े ऑडिटोरियम शो के लिए दमदार एंकरिंग।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <span>प्रोफाइल एवं पोस्टर</span>
+          <h2>स्टेज प्रेज़ेंस और ऑफिशियल ब्रोशर</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="photo-box poster">
+            <img src="poster.jpg" alt="मंच संचालक प्रताप सिंह राजपurohit जोधपुर पोस्टर" />
+            <div class="photo-meta">
+              <strong>आधिकारिक मंच संचालन ब्रोशर — जोधपुर</strong>
+              <span>आपका कार्यक्रम, हमारी जिम्मेदारी — ऊर्जा, अनुशासन और यादगार प्रस्तुति के साथ</span>
+            </div>
+          </div>
+
+          <div class="photo-box">
+            <img src="casual.jpg" alt="Pratap Singh Rajpurohit Portrait" />
+            <div class="photo-meta">
+              <strong>Pratap Singh Rajpurohit (Anchor Pratap)</strong>
+              <span>Educator, Public Speaker & Event Host • Instagram: @anchorpratap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="booking-wrap">
+          <div>
+            <div class="section-head" style="margin-bottom: 12px;">
+              <span>Direct Booking</span>
+              <h2>अपने इवेंट की तारीख आरक्षित करें</h2>
+            </div>
+            <p style="color: var(--muted);">
+              नीचे विवरण भरें और सीधे WhatsApp पर प्रताप सर को बुकिंग संदेश भेजें।
+            </p>
+            <ul class="info-list">
+              <li><strong>मंच संचालक:</strong> प्रताप सिंह राजपurohit (जोधपुर)</li>
+              <li><strong>WhatsApp / कॉल:</strong> +91 99832 53610</li>
+              <li><strong>Instagram:</strong> @anchorpratap</li>
+              <li><strong>उपलब्धता:</strong> जोधपुर, राजस्थान एवं संपूर्ण भारत</li>
+            </ul>
+          </div>
+
+          <form id="bookingForm">
+            <div class="row-2">
+              <div>
+                <label for="clientName">आपका नाम *</label>
+                <input id="clientName" type="text" placeholder="उदा. राजेश शर्मा" required />
+              </div>
+              <div>
+                <label for="clientPhone">मोबाइल नंबर *</label>
+                <input id="clientPhone" type="tel" placeholder="उदा. 98290XXXXX" required />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label for="eventType">कार्यक्रम का प्रकार *</label>
+                <select id="eventType" required>
+                  <option value="विवाह / सामाजिक आयोजन">विवाह / सामाजिक आयोजन</option>
+                  <option value="कॉर्पोरेट / स्टेज शो">कॉर्पोरेट / स्टेज शो</option>
+                  <option value="धार्मिक आयोजन">धार्मिक आयोजन</option>
+                  <option value="सांस्कृतिक कार्यक्रम">सांस्कृतिक कार्यक्रम</option>
+                  <option value="प्रतियोगिता / सम्मान समारोह">प्रतियोगिता / सम्मान समारोह</option>
+                </select>
+              </div>
+              <div>
+                <label for="eventDate">कार्यक्रम की तारीख *</label>
+                <input id="eventDate" type="date" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="eventCity">शहर / स्थान *</label>
+              <input id="eventCity" type="text" placeholder="उदा. जोधपुर / उदयपुर / जयपुर" required />
+            </div>
+
+            <div>
+              <label for="eventNote">अतिरिक्त जानकारी</label>
+              <textarea id="eventNote" rows="3" placeholder="समय, वेन्यू या कार्यक्रम से जुड़ी खास बात लिखें..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">WhatsApp पर बुकिंग मैसेज भेजें</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:10px;">
+      <span>© 2026 Anchor Pratap • प्रताप सिंह राजपurohit, जोधपुर</span>
+      <span>WhatsApp Booking: +91 99832 53610</span>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle 3D tilt on desktop
+    const card = document.getElementById('tiltCard');
+    if (card) {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // Direct WhatsApp Booking
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const type = document.getElementById('eventType').value;
+      const date = document.getElementById('eventDate').value;
+      const city = document.getElementById('eventCity').value.trim();
+      const note = document.getElementById('eventNote').value.trim();
+
+      const msg =
+        `नमस्ते प्रताप सर, मुझे मंच संचालन (Anchoring) के लिए बुकिंग करनी है:%0A%0A` +
+        `• नाम: ${encodeURIComponent(name)}%0A` +
+        `• मोबाइल: ${encodeURIComponent(phone)}%0A` +
+        `• कार्यक्रम: ${encodeURIComponent(type)}%0A` +
+        `• तारीख: ${encodeURIComponent(date)}%0A` +
+        `• शहर/स्थान: ${encodeURIComponent(city)}` +
+        (note ? `%0A• विवरण: ${encodeURIComponent(note)}` : '');
+
+      window.open(`https://wa.me/919983253610?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
