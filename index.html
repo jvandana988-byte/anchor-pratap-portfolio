@@ -13,6 +13,7 @@
       --surface: #111115;
       --surface-2: #18181f;
       --gold: #e6c27a;
+      --gold-deep: #c49743;
       --gold-soft: rgba(230, 194, 122, 0.14);
       --gold-border: rgba(230, 194, 122, 0.34);
       --text: #f6f4ef;
@@ -39,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(8, 8, 10, 0.85);
+      background: rgba(8, 8, 10, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -61,8 +62,8 @@
       letter-spacing: 0.04em;
     }
 
-    .nav-links { display: flex; gap: 22px; align-items: center; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--gold); }
 
     .btn {
@@ -90,7 +91,7 @@
     .btn-outline { background: rgba(255, 255, 255, 0.02); color: var(--text); border-color: var(--gold-border); }
     .btn-outline:hover { background: var(--gold-soft); }
 
-    .hero { padding: 68px 0 56px; perspective: 1200px; }
+    .hero { padding: 66px 0 54px; perspective: 1200px; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 
     .badge {
@@ -108,13 +109,13 @@
     }
 
     h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.08; margin-bottom: 10px; }
-    .tagline { font-size: 1.15rem; color: var(--gold); font-weight: 500; margin-bottom: 16px; }
-    .lead { color: var(--muted); font-size: 1.03rem; max-width: 58ch; margin-bottom: 26px; }
+    .tagline { font-size: 1.14rem; color: var(--gold); font-weight: 500; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 58ch; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 520px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 540px; }
     .stat { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 14px; }
-    .stat strong { display: block; color: var(--gold); font-size: 1.12rem; }
+    .stat strong { display: block; color: var(--gold); font-size: 1.1rem; }
     .stat span { color: var(--muted); font-size: 0.82rem; }
 
     .stage-card {
@@ -152,12 +153,33 @@
     .stage-caption p { color: var(--gold); font-size: 0.88rem; }
 
     section { padding: 62px 0; }
-    .section-head { margin-bottom: 30px; }
+    .section-head { margin-bottom: 28px; }
     .section-head span { color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-top: 4px; }
 
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+    .panel { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 26px; }
+    .panel p + p { margin-top: 12px; color: var(--muted); }
+    .highlights { list-style: none; display: grid; gap: 12px; }
+    .highlights li {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      font-size: 0.92rem;
+    }
+    .highlights strong { color: var(--gold); display: block; margin-bottom: 2px; }
+
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px; transition: transform 0.22s ease, border-color 0.22s ease; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
     .card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
     .card-num { color: var(--gold); font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; }
     .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
@@ -170,6 +192,30 @@
     .photo-meta { padding: 16px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); background: var(--surface-2); }
     .photo-meta strong { display: block; color: var(--gold); font-size: 0.96rem; }
     .photo-meta span { color: var(--muted); font-size: 0.85rem; }
+
+    .faq-list { display: grid; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: border-color 0.2s ease;
+    }
+    details[open] { border-color: var(--gold-border); }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.25rem; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
 
     .booking-wrap { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; background: var(--surface); border: 1px solid var(--gold-border); border-radius: 22px; padding: 30px; }
     .info-list { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
@@ -194,7 +240,7 @@
     footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     @media (max-width: 860px) {
-      .hero-grid, .gallery-grid, .booking-wrap { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid, .gallery-grid, .booking-wrap { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .row-2 { grid-template-columns: 1fr; }
       .stage-ring { width: 230px; height: 230px; }
@@ -206,8 +252,11 @@
     <div class="container nav">
       <a href="#" class="brand">ANCHOR PRATAP</a>
       <nav class="nav-links">
+        <a href="#about">About</a>
         <a href="#services">Services</a>
-        <a href="#gallery">Stage Gallery</a>
+        <a href="#process">How It Works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#faq">FAQ</a>
         <a href="#booking">Booking</a>
       </nav>
       <a href="#booking" class="btn btn-gold">Book Now</a>
@@ -228,7 +277,7 @@
           </p>
           <div class="hero-actions">
             <a href="#booking" class="btn btn-gold">Book via WhatsApp</a>
-            <a href="#gallery" class="btn btn-outline">View Stage Photos</a>
+            <a href="#about" class="btn btn-outline">About Pratap Sir</a>
           </div>
           <div class="stats">
             <div class="stat"><strong>Jodhpur</strong><span>Based &amp; Pan-India</span></div>
@@ -245,6 +294,35 @@
             <h3>Pratap Singh Rajpurohit</h3>
             <p>Energy on Every Stage, Impact in Every Word</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span>About Anchor Pratap</span>
+          <h2>Charisma Backed by Structure &amp; Discipline</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              <strong>Pratap Singh Rajpurohit</strong> (widely known as <strong>Anchor Pratap</strong>) blends
+              the clarity and command of an educator with the warmth and spontaneity of a seasoned stage host.
+              Whether addressing an intimate family gathering or a packed auditorium, every cue is delivered with
+              poise, respect, and audience engagement.
+            </p>
+            <p>
+              Based in <strong>Jodhpur, Rajasthan</strong>, events are hosted across cities with customized
+              scripts, smooth transitions, cultural sensitivity, and complete stage coordination so organizers
+              can relax and enjoy the occasion.
+            </p>
+          </div>
+          <ul class="highlights">
+            <li><strong>Audience-First Hosting</strong> Adapts tone effortlessly from dignified ceremonies to high-energy celebrations.</li>
+            <li><strong>Clear &amp; Expressive Delivery</strong> Strong voice modulation that holds attention without overpowering the mood.</li>
+            <li><strong>Reliable Stage Management</strong> Punctual, organized, and adaptable to live schedule changes.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -285,6 +363,32 @@
       </div>
     </section>
 
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span>How Booking Works</span>
+          <h2>Simple, Transparent Event Flow</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">STEP 01</div>
+            <h3>Share Event Details</h3>
+            <p>Send date, city, venue, and occasion type via the booking form or direct WhatsApp message.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 02</div>
+            <h3>Plan &amp; Customize</h3>
+            <p>Discuss event flow, guests, language preferences, and key segments ahead of the program.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">STEP 03</div>
+            <h3>Seamless Stage Execution</h3>
+            <p>Timely arrival and energetic hosting that keeps guests engaged from opening to finale.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="gallery">
       <div class="container">
         <div class="section-head">
@@ -307,6 +411,33 @@
               <span>Educator, Public Speaker &amp; Event Host • Instagram: @anchorpratap</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span>Frequently Asked Questions</span>
+          <h2>Quick Answers for Event Organizers</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Which cities do you travel to for events?</summary>
+            <p>Based in Jodhpur, Rajasthan, bookings are accepted across Jodhpur, Jaipur, Udaipur, and other cities across India depending on event dates and travel arrangements.</p>
+          </details>
+          <details>
+            <summary>What types of events can be hosted?</summary>
+            <p>Weddings and family functions, spiritual/devotional gatherings, cultural fests, competitions, award/felicitation ceremonies, corporate events, and special stage shows.</p>
+          </details>
+          <details>
+            <summary>How early should we book for an event?</summary>
+            <p>Booking as early as possible is recommended—especially during peak wedding, festival, and winter/year-end event seasons—to lock in your preferred date.</p>
+          </details>
+          <details>
+            <summary>How can we check availability and pricing?</summary>
+            <p>Use the booking form below or message directly on WhatsApp (+91 99832 53610) with your event date, city, and event type.</p>
+          </details>
         </div>
       </div>
     </section>
